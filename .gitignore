@@ -1,4 +1,5 @@
-# Vendored source, consumed directly via tsconfig paths — no build step here.
-# These only guard against tools accidentally run inside this tree.
+# Dependencies
 node_modules/
+
+# Operating Systems
 .DS_Store
