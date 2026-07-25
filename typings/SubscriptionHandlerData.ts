@@ -1,9 +1,14 @@
-import { type GraphQLResolveInfo } from "graphql";
-import { type ArgsDictionary } from "./resolver-data";
+import { type GraphQLResolveInfo } from 'graphql';
 
-export interface SubscriptionHandlerData<TPayload = any, TArgs = ArgsDictionary, TContext = {}> {
-  payload: TPayload;
-  args: TArgs;
-  context: TContext;
-  info: GraphQLResolveInfo;
+import { type ArgsDictionary } from './resolver-data';
+
+export interface SubscriptionHandlerData<
+    TPayload = unknown,
+    TArgs = ArgsDictionary,
+    TContext = object,
+> {
+    payload: TPayload;
+    args: TArgs;
+    context: TContext;
+    info: GraphQLResolveInfo;
 }

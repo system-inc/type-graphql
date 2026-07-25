@@ -1,11 +1,14 @@
-import { type ClassType, type TypeResolver } from "@system-inc/type-graphql/typings";
+import {
+    type ClassType,
+    type TypeResolver,
+} from '@system-inc/type-graphql/typings';
 
 export interface UnionMetadata {
-  getClassTypes: () => ClassType[];
-  name: string;
-  description?: string;
-  resolveType?: TypeResolver<any, any>;
+    getClassTypes: () => ClassType[];
+    name: string;
+    description?: string;
+    resolveType?: TypeResolver<unknown, object>;
 }
 export type UnionMetadataWithSymbol = {
-  symbol: symbol;
+    symbol: symbol;
 } & UnionMetadata;

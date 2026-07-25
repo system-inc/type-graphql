@@ -1,45 +1,51 @@
-import { type ReturnTypeFunc, type TypeOptions, type ValidateOptions } from "@system-inc/type-graphql/decorators/types";
-import { SymbolKeysNotSupportedError } from "@system-inc/type-graphql/errors";
-import { type CommonArgMetadata } from "@system-inc/type-graphql/metadata/definitions";
-import { findType } from "./findType";
+import {
+    type ReturnTypeFunc,
+    type TypeOptions,
+    type ValidateOptions,
+} from '@system-inc/type-graphql/decorators/types';
+import { SymbolKeysNotSupportedError } from '@system-inc/type-graphql/errors';
+import { type CommonArgMetadata } from '@system-inc/type-graphql/metadata/definitions';
+import { type ClassType } from '@system-inc/type-graphql/typings/utils/ClassType';
+
+import { findType } from './findType';
 
 export interface ParamInfo {
-  prototype: Object;
-  propertyKey: string | symbol;
-  parameterIndex: number;
-  argName?: string;
-  returnTypeFunc?: ReturnTypeFunc;
-  options?: TypeOptions & ValidateOptions;
+    prototype: object;
+    propertyKey: string | symbol;
+    parameterIndex: number;
+    argName?: string;
+    returnTypeFunc?: ReturnTypeFunc;
+    options?: TypeOptions & ValidateOptions;
 }
 export function getParamInfo({
-  prototype,
-  propertyKey,
-  parameterIndex,
-  argName,
-  returnTypeFunc,
-  options = {},
-}: ParamInfo): CommonArgMetadata {
-  if (typeof propertyKey === "symbol") {
-    throw new SymbolKeysNotSupportedError();
-  }
-
-  const { getType, typeOptions } = findType({
-    metadataKey: "design:paramtypes",
     prototype,
     propertyKey,
     parameterIndex,
     argName,
     returnTypeFunc,
-    typeOptions: options,
-  });
+    options = {},
+}: ParamInfo): CommonArgMetadata {
+    if (typeof propertyKey === 'symbol') {
+        throw new SymbolKeysNotSupportedError();
+    }
 
-  return {
-    target: prototype.constructor,
-    methodName: propertyKey,
-    index: parameterIndex,
-    getType,
-    typeOptions,
-    validateSettings: options.validate,
-    validateFn: options.validateFn,
-  };
+    const { getType, typeOptions } = findType({
+        metadataKey: 'design:paramtypes',
+        prototype,
+        propertyKey,
+        parameterIndex,
+        argName,
+        returnTypeFunc,
+        typeOptions: options,
+    });
+
+    return {
+        target: prototype.constructor as unknown as ClassType,
+        methodName: propertyKey,
+        index: parameterIndex,
+        getType,
+        typeOptions,
+        validateSettings: options.validate,
+        validateFn: options.validateFn,
+    };
 }

@@ -1,7 +1,11 @@
-export class MissingSubscriptionTopicsError extends Error {
-  constructor(target: Function, methodName: string) {
-    super(`${target.name}#${methodName} subscription has no provided topics!`);
+import { type ClassType } from '@system-inc/type-graphql/typings/utils/ClassType';
 
-    Object.setPrototypeOf(this, new.target.prototype);
-  }
+export class MissingSubscriptionTopicsError extends Error {
+    constructor(target: ClassType, methodName: string) {
+        super(
+            `${target.name}#${methodName} subscription has no provided topics!`,
+        );
+
+        Object.setPrototypeOf(this, new.target.prototype);
+    }
 }

@@ -1,23 +1,22 @@
-import { MetadataStorage } from "./metadata-storage";
+import { MetadataStorage } from './metadata-storage';
 
 declare global {
-  // eslint-disable-next-line vars-on-top, no-var
-  var TypeGraphQLMetadataStorage: MetadataStorage;
+    var TypeGraphQLMetadataStorage: MetadataStorage;
 }
 
-function getGlobalVariable(): any {
-  if (typeof globalThis !== "undefined") {
-    return globalThis;
-  }
-  return global;
+function getGlobalVariable(): typeof globalThis {
+    if (typeof globalThis !== 'undefined') {
+        return globalThis;
+    }
+    return global;
 }
 
 export function getMetadataStorage(): MetadataStorage {
-  const globalVariable = getGlobalVariable();
+    const globalVariable = getGlobalVariable();
 
-  if (!globalVariable.TypeGraphQLMetadataStorage) {
-    globalVariable.TypeGraphQLMetadataStorage = new MetadataStorage();
-  }
+    if (!globalVariable.TypeGraphQLMetadataStorage) {
+        globalVariable.TypeGraphQLMetadataStorage = new MetadataStorage();
+    }
 
-  return globalVariable.TypeGraphQLMetadataStorage;
+    return globalVariable.TypeGraphQLMetadataStorage;
 }

@@ -16,36 +16,46 @@ and limitations under the License.
 ***************************************************************************** */
 
 declare namespace Reflect {
-  function getMetadata(metadataKey: any, target: object): any;
-  /**
-   * Gets the metadata value for the provided metadata key on the target object or its prototype chain.
-   * @param metadataKey - A key used to store and retrieve metadata.
-   * @param target - The target object on which the metadata is defined.
-   * @param propertyKey - The property key for the target.
-   * @returns The metadata value for the metadata key if found; otherwise, `undefined`.
-   * @example
-   *
-   *     class Example \{
-   *         // property declarations are not part of ES6, though they are valid in TypeScript:
-   *         // static staticProperty;
-   *         // property;
-   *
-   *         static staticMethod(p) \{ \}
-   *         method(p) \{ \}
-   *     \}
-   *
-   *     // property (on constructor)
-   *     result = Reflect.getMetadata("custom:annotation", Example, "staticProperty");
-   *
-   *     // property (on prototype)
-   *     result = Reflect.getMetadata("custom:annotation", Example.prototype, "property");
-   *
-   *     // method (on constructor)
-   *     result = Reflect.getMetadata("custom:annotation", Example, "staticMethod");
-   *
-   *     // method (on prototype)
-   *     result = Reflect.getMetadata("custom:annotation", Example.prototype, "method");
-   *
-   */
-  function getMetadata(metadataKey: any, target: object, propertyKey: string | symbol): any;
+    // Ambient shim mirroring reflect-metadata's real signatures. A metadata key can
+    // be any value and the stored metadata is genuinely untyped; every call site in
+    // the runtime consumes the result without narrowing, so these stay `any`.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- reflect-metadata key/return are inherently untyped
+    function getMetadata(metadataKey: any, target: object): any;
+    /**
+     * Gets the metadata value for the provided metadata key on the target object or its prototype chain.
+     * @param metadataKey - A key used to store and retrieve metadata.
+     * @param target - The target object on which the metadata is defined.
+     * @param propertyKey - The property key for the target.
+     * @returns The metadata value for the metadata key if found; otherwise, `undefined`.
+     * @example
+     *
+     *     class Example \{
+     *         // property declarations are not part of ES6, though they are valid in TypeScript:
+     *         // static staticProperty;
+     *         // property;
+     *
+     *         static staticMethod(p) \{ \}
+     *         method(p) \{ \}
+     *     \}
+     *
+     *     // property (on constructor)
+     *     result = Reflect.getMetadata("custom:annotation", Example, "staticProperty");
+     *
+     *     // property (on prototype)
+     *     result = Reflect.getMetadata("custom:annotation", Example.prototype, "property");
+     *
+     *     // method (on constructor)
+     *     result = Reflect.getMetadata("custom:annotation", Example, "staticMethod");
+     *
+     *     // method (on prototype)
+     *     result = Reflect.getMetadata("custom:annotation", Example.prototype, "method");
+     *
+     */
+    /* eslint-disable @typescript-eslint/no-explicit-any -- reflect-metadata key/return are inherently untyped */
+    function getMetadata(
+        metadataKey: any,
+        target: object,
+        propertyKey: string | symbol,
+    ): any;
+    /* eslint-enable @typescript-eslint/no-explicit-any */
 }

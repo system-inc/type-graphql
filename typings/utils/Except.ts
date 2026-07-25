@@ -1,6 +1,6 @@
 // Copied from 'type-fest' (https://github.com/sindresorhus/type-fest/blob/main/source/except.d.ts)
 
-import { type IsEqual } from "./IsEqual";
+import { type IsEqual } from './IsEqual';
 
 /**
 Filter out keys from an object.
@@ -28,21 +28,21 @@ type Filtered = Filter<'bar', 'foo'>;
 ```
 */
 type Filter<KeyType, ExcludeType> =
-  IsEqual<KeyType, ExcludeType> extends true
-    ? never
-    : KeyType extends ExcludeType
-      ? never
-      : KeyType;
+    IsEqual<KeyType, ExcludeType> extends true
+        ? never
+        : KeyType extends ExcludeType
+          ? never
+          : KeyType;
 
 interface ExceptOptions {
-  /**
+    /**
 	Disallow assigning non-specified properties.
 
 	Note that any omitted properties in the resulting type will be present in autocomplete as `undefined`.
 
 	@defaultValue false
 	*/
-  requireExactProps?: boolean;
+    requireExactProps?: boolean;
 }
 
 /**
@@ -77,9 +77,13 @@ const fooWithoutB: FooWithoutB = {a: 1, b: '2'};
 ```
 */
 export type Except<
-  ObjectType,
-  KeysType extends keyof ObjectType,
-  Options extends ExceptOptions = { requireExactProps: false },
+    ObjectType,
+    KeysType extends keyof ObjectType,
+    Options extends ExceptOptions = { requireExactProps: false },
 > = {
-  [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType];
-} & (Options["requireExactProps"] extends true ? Partial<Record<KeysType, never>> : {});
+    [
+        KeyType in keyof ObjectType as Filter<KeyType, KeysType>
+    ]: ObjectType[KeyType];
+} & (Options['requireExactProps'] extends true
+    ? Partial<Record<KeysType, never>>
+    : unknown);

@@ -1,9 +1,10 @@
-import { type Middleware } from "@system-inc/type-graphql/typings/middleware";
+import { type Middleware } from '@system-inc/type-graphql/typings/middleware';
+import { type ClassType } from '@system-inc/type-graphql/typings/utils/ClassType';
 
 export interface MiddlewareMetadata {
-  target: Function;
-  fieldName: string;
-  middlewares: Array<Middleware<any>>;
+    target: ClassType;
+    fieldName: string;
+    middlewares: Middleware[];
 }
 
-export type ResolverMiddlewareMetadata = Omit<MiddlewareMetadata, "fieldName">;
+export type ResolverMiddlewareMetadata = Omit<MiddlewareMetadata, 'fieldName'>;

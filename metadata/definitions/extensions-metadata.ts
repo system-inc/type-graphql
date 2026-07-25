@@ -1,12 +1,14 @@
-export type ExtensionsMetadata = Readonly<Record<string, any>>;
+import { type ClassType } from '@system-inc/type-graphql/typings/utils/ClassType';
+
+export type ExtensionsMetadata = Readonly<Record<string, unknown>>;
 
 export interface ExtensionsClassMetadata {
-  target: Function;
-  extensions: ExtensionsMetadata;
+    target: ClassType;
+    extensions: ExtensionsMetadata;
 }
 
 export interface ExtensionsFieldMetadata {
-  target: Function;
-  fieldName: string;
-  extensions: ExtensionsMetadata;
+    target: ClassType;
+    fieldName: string;
+    extensions: ExtensionsMetadata;
 }

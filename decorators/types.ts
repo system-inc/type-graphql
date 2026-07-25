@@ -1,87 +1,99 @@
-import { type GraphQLScalarType } from "graphql";
-import { type ValidateSettings } from "@system-inc/type-graphql/schema/build-context";
+import { type GraphQLScalarType } from 'graphql';
+
+import { type ValidateSettings } from '@system-inc/type-graphql/schema/build-context';
 import {
-  type ClassType,
-  type Complexity,
-  type MaybePromise,
-  type SubscribeResolverData,
-  type SubscriptionHandlerData,
-  type TypeResolver,
-  type ValidatorFn,
-} from "@system-inc/type-graphql/typings";
+    type AbstractClassType,
+    type ClassType,
+    type Complexity,
+    type MaybePromise,
+    type SubscribeResolverData,
+    type SubscriptionHandlerData,
+    type TypeResolver,
+    type ValidatorFn,
+} from '@system-inc/type-graphql/typings';
 
 export type RecursiveArray<TValue> = Array<RecursiveArray<TValue> | TValue>;
 
-export type TypeValue = ClassType | GraphQLScalarType | Function | object | symbol;
+export type TypeValue = ClassType | GraphQLScalarType | object | symbol;
 export type ReturnTypeFuncValue = TypeValue | RecursiveArray<TypeValue>;
 
 export type TypeValueThunk = (type?: void) => TypeValue;
-export type ClassTypeResolver = (of?: void) => ClassType | Function;
+export type ClassTypeResolver = (of?: void) => ClassType;
 
 export type ReturnTypeFunc = (returns?: void) => ReturnTypeFuncValue;
 
 export type SubscriptionFilterFunc = (
-  handlerData: SubscriptionHandlerData<any, any, any>,
+    handlerData: SubscriptionHandlerData,
 ) => boolean | Promise<boolean>;
 
 export type SubscriptionTopicsFunc = (
-  resolverData: SubscribeResolverData<any, any, any>,
+    resolverData: SubscribeResolverData,
 ) => string | string[];
 
 export type SubscriptionSubscribeFunc = (
-  resolverData: SubscribeResolverData<any, any, any>,
-) => MaybePromise<AsyncIterable<any>>;
+    resolverData: SubscribeResolverData,
+) => MaybePromise<AsyncIterable<unknown>>;
 
-export type SubscriptionTopicIdFunc = (resolverData: SubscribeResolverData<any, any, any>) => any;
+export type SubscriptionTopicIdFunc = (
+    resolverData: SubscribeResolverData,
+) => unknown;
 
 export interface DecoratorTypeOptions {
-  nullable?: boolean | NullableListOptions;
-  defaultValue?: any;
+    nullable?: boolean | NullableListOptions;
+    defaultValue?: unknown;
 }
 
-export type NullableListOptions = "items" | "itemsAndList";
+export type NullableListOptions = 'items' | 'itemsAndList';
 
 export interface TypeOptions extends DecoratorTypeOptions {
-  array?: boolean;
-  arrayDepth?: number;
+    array?: boolean;
+    arrayDepth?: number;
 }
 export interface DescriptionOptions {
-  description?: string;
+    description?: string;
 }
 export interface DeprecationOptions {
-  deprecationReason?: string;
+    deprecationReason?: string;
 }
 export interface ValidateOptions {
-  validate?: ValidateSettings;
-  validateFn?: ValidatorFn;
+    validate?: ValidateSettings;
+    validateFn?: ValidatorFn;
 }
 export interface ComplexityOptions {
-  complexity?: Complexity;
+    complexity?: Complexity;
 }
 export interface SchemaNameOptions {
-  name?: string;
+    name?: string;
 }
 export interface ImplementsClassOptions {
-  implements?: Function | Function[];
+    // An interface's implemented target is frequently an abstract base class,
+    // which lacks a callable `new` signature — so accept abstract classes too.
+    implements?:
+        ClassType | AbstractClassType | Array<ClassType | AbstractClassType>;
 }
-export interface ResolveTypeOptions<TSource = any, TContext = any> {
-  resolveType?: TypeResolver<TSource, TContext>;
+export interface ResolveTypeOptions<
+    TSource = unknown,
+    TContext extends object = object,
+> {
+    resolveType?: TypeResolver<TSource, TContext>;
 }
 export type BasicOptions = DecoratorTypeOptions & DescriptionOptions;
 export type AdvancedOptions = BasicOptions &
-  DeprecationOptions &
-  SchemaNameOptions &
-  ComplexityOptions;
+    DeprecationOptions &
+    SchemaNameOptions &
+    ComplexityOptions;
 
 export interface EnumConfig<TEnum extends object> {
-  name: string;
-  description?: string;
-  valuesConfig?: EnumValuesConfig<TEnum>;
+    name: string;
+    description?: string;
+    valuesConfig?: EnumValuesConfig<TEnum>;
 }
 export type EnumValuesConfig<TEnum extends object> = Partial<
-  Record<keyof TEnum, DescriptionOptions & DeprecationOptions>
+    Record<keyof TEnum, DescriptionOptions & DeprecationOptions>
 >;
 
 export type MethodAndPropDecorator = PropertyDecorator & MethodDecorator;
 
-export type MethodPropClassDecorator = PropertyDecorator & MethodDecorator & ClassDecorator;
+export type MethodPropClassDecorator = PropertyDecorator &
+    MethodDecorator &
+    ClassDecorator;
