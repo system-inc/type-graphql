@@ -1,18 +1,20 @@
-import { GraphQLError } from "graphql";
+import { GraphQLError } from 'graphql';
 
 export class AuthorizationError extends GraphQLError {
-  override readonly extensions!: {
-    code: "UNAUTHORIZED";
-    [attributeName: string]: unknown; // GraphQLErrorExtensions
-  };
+    override readonly extensions!: {
+        code: 'UNAUTHORIZED';
+        [attributeName: string]: unknown; // GraphQLErrorExtensions
+    };
 
-  constructor(message = "Access denied! You don't have permission for this action!") {
-    super(message, {
-      extensions: {
-        code: "UNAUTHORIZED",
-      },
-    });
+    constructor(
+        message = "Access denied! You don't have permission for this action!",
+    ) {
+        super(message, {
+            extensions: {
+                code: 'UNAUTHORIZED',
+            },
+        });
 
-    Object.setPrototypeOf(this, new.target.prototype);
-  }
+        Object.setPrototypeOf(this, new.target.prototype);
+    }
 }

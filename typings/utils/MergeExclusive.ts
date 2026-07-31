@@ -2,7 +2,7 @@
 
 // Helper type. Not useful on its own.
 type Without<FirstType, SecondType> = {
-  [KeyType in Exclude<keyof FirstType, keyof SecondType>]?: never;
+    [KeyType in Exclude<keyof FirstType, keyof SecondType>]?: never;
 };
 
 /**
@@ -36,6 +36,8 @@ exclusiveOptions = {exclusive1: true, exclusive2: 'hi'};
 //=> Error
 ```
 */
-export type MergeExclusive<FirstType, SecondType> = FirstType | SecondType extends object
-  ? (Without<FirstType, SecondType> & SecondType) | (Without<SecondType, FirstType> & FirstType)
-  : FirstType | SecondType;
+export type MergeExclusive<FirstType, SecondType> =
+    FirstType | SecondType extends object
+    ? | (Without<FirstType, SecondType> & SecondType)
+      | (Without<SecondType, FirstType> & FirstType)
+    : FirstType | SecondType;

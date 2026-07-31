@@ -1,51 +1,64 @@
-import { MissingSubscriptionTopicsError } from "@system-inc/type-graphql/errors";
-import { getTypeDecoratorParams } from "@system-inc/type-graphql/helpers/decorators";
-import { getResolverMetadata } from "@system-inc/type-graphql/helpers/resolver-metadata";
-import { getMetadataStorage } from "@system-inc/type-graphql/metadata/getMetadataStorage";
-import { type MergeExclusive } from "@system-inc/type-graphql/typings";
+import { MissingSubscriptionTopicsError } from '@system-inc/type-graphql/errors';
+import { getTypeDecoratorParams } from '@system-inc/type-graphql/helpers/decorators';
+import { getResolverMetadata } from '@system-inc/type-graphql/helpers/resolver-metadata';
+import { getMetadataStorage } from '@system-inc/type-graphql/metadata/getMetadataStorage';
+import { type MergeExclusive } from '@system-inc/type-graphql/typings';
+
 import {
-  type AdvancedOptions,
-  type ReturnTypeFunc,
-  type SubscriptionFilterFunc,
-  type SubscriptionSubscribeFunc,
-  type SubscriptionTopicIdFunc,
-  type SubscriptionTopicsFunc,
-} from "./types";
+    type AdvancedOptions,
+    type ReturnTypeFunc,
+    type SubscriptionFilterFunc,
+    type SubscriptionSubscribeFunc,
+    type SubscriptionTopicIdFunc,
+    type SubscriptionTopicsFunc,
+} from './types';
 
 interface PubSubOptions {
-  topics: string | string[] | SubscriptionTopicsFunc;
-  topicId?: SubscriptionTopicIdFunc | undefined;
-  filter?: SubscriptionFilterFunc;
+    topics: string | string[] | SubscriptionTopicsFunc;
+    topicId?: SubscriptionTopicIdFunc | undefined;
+    filter?: SubscriptionFilterFunc;
 }
 
 interface SubscribeOptions {
-  subscribe: SubscriptionSubscribeFunc;
+    subscribe: SubscriptionSubscribeFunc;
 }
 
-export type SubscriptionOptions = AdvancedOptions & MergeExclusive<PubSubOptions, SubscribeOptions>;
+export type SubscriptionOptions = AdvancedOptions &
+    MergeExclusive<PubSubOptions, SubscribeOptions>;
 
 export function Subscription(options: SubscriptionOptions): MethodDecorator;
 export function Subscription(
-  returnTypeFunc: ReturnTypeFunc,
-  options: SubscriptionOptions,
+    returnTypeFunc: ReturnTypeFunc,
+    options: SubscriptionOptions,
 ): MethodDecorator;
 export function Subscription(
-  returnTypeFuncOrOptions: ReturnTypeFunc | SubscriptionOptions,
-  maybeOptions?: SubscriptionOptions,
+    returnTypeFuncOrOptions: ReturnTypeFunc | SubscriptionOptions,
+    maybeOptions?: SubscriptionOptions,
 ): MethodDecorator {
-  const params = getTypeDecoratorParams(returnTypeFuncOrOptions, maybeOptions);
-  const options = params.options as SubscriptionOptions;
-  return (prototype, methodName) => {
-    const metadata = getResolverMetadata(prototype, methodName, params.returnTypeFunc, options);
-    if (Array.isArray(options.topics) && options.topics.length === 0) {
-      throw new MissingSubscriptionTopicsError(metadata.target, metadata.methodName);
-    }
-    getMetadataStorage().collectSubscriptionHandlerMetadata({
-      ...metadata,
-      topics: options.topics,
-      topicId: options.topicId,
-      filter: options.filter,
-      subscribe: options.subscribe,
-    });
-  };
+    const params = getTypeDecoratorParams(
+        returnTypeFuncOrOptions,
+        maybeOptions,
+    );
+    const options = params.options as SubscriptionOptions;
+    return (prototype, methodName) => {
+        const metadata = getResolverMetadata(
+            prototype,
+            methodName,
+            params.returnTypeFunc,
+            options,
+        );
+        if (Array.isArray(options.topics) && options.topics.length === 0) {
+            throw new MissingSubscriptionTopicsError(
+                metadata.target,
+                metadata.methodName,
+            );
+        }
+        getMetadataStorage().collectSubscriptionHandlerMetadata({
+            ...metadata,
+            topics: options.topics,
+            topicId: options.topicId,
+            filter: options.filter,
+            subscribe: options.subscribe,
+        });
+    };
 }

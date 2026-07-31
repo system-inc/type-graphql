@@ -1,7 +1,7 @@
 // Copied from 'type-fest' (https://github.com/sindresorhus/type-fest/blob/main/source/set-required.d.ts)
 
-import { type Except } from "./Except";
-import { type Simplify } from "./Simplify";
+import { type Except } from './Except';
+import { type Simplify } from './Simplify';
 
 /**
 Create a type that makes the given keys required. The remaining keys are kept as is. The sister of the `SetOptional` type.
@@ -27,8 +27,8 @@ type SomeRequired = SetRequired<Foo, 'b' | 'c'>;
 ```
 */
 export type SetRequired<BaseType, Keys extends keyof BaseType> = Simplify<
-  // Pick just the keys that are optional from the base type.
-  Except<BaseType, Keys> &
-    // Pick the keys that should be required from the base type and make them required.
-    Required<Pick<BaseType, Keys>>
+    // Pick just the keys that are optional from the base type.
+    Except<BaseType, Keys> &
+        // Pick the keys that should be required from the base type and make them required.
+        Required<Pick<BaseType, Keys>>
 >;

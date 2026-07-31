@@ -1,7 +1,7 @@
 export interface PrintSchemaOptions {
-  sortedSchema: boolean;
+    sortedSchema: boolean;
 }
 
 export const defaultPrintSchemaOptions: PrintSchemaOptions = {
-  sortedSchema: true,
+    sortedSchema: true,
 };

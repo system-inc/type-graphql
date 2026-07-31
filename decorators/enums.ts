@@ -1,14 +1,15 @@
-import { getMetadataStorage } from "@system-inc/type-graphql/metadata/getMetadataStorage";
-import { type EnumConfig } from "./types";
+import { getMetadataStorage } from '@system-inc/type-graphql/metadata/getMetadataStorage';
+
+import { type EnumConfig } from './types';
 
 export function registerEnumType<TEnum extends object>(
-  enumObj: TEnum,
-  enumConfig: EnumConfig<TEnum>,
+    enumObj: TEnum,
+    enumConfig: EnumConfig<TEnum>,
 ) {
-  getMetadataStorage().collectEnumMetadata({
-    enumObj,
-    name: enumConfig.name,
-    description: enumConfig.description,
-    valuesConfig: enumConfig.valuesConfig || {},
-  });
+    getMetadataStorage().collectEnumMetadata({
+        enumObj,
+        name: enumConfig.name,
+        description: enumConfig.description,
+        valuesConfig: enumConfig.valuesConfig || {},
+    });
 }

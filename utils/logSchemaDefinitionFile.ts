@@ -1,8 +1,16 @@
 // same logic and signature as emitSchemaDefinitionFile
 // but only logs it to the console for Cloudflare Workers compatibility.
 
-import { type GraphQLSchema, lexicographicSortSchema, printSchema } from "graphql";
-import { type PrintSchemaOptions, defaultPrintSchemaOptions } from "@system-inc/type-graphql/utils/printSchemaOptions";
+import {
+    lexicographicSortSchema,
+    printSchema,
+    type GraphQLSchema,
+} from 'graphql';
+
+import {
+    defaultPrintSchemaOptions,
+    type PrintSchemaOptions,
+} from '@system-inc/type-graphql/utils/printSchemaOptions';
 
 const generatedSchemaWarning = /* graphql */ `\
 # -----------------------------------------------
@@ -12,25 +20,30 @@ const generatedSchemaWarning = /* graphql */ `\
 
 `;
 
-function getSchemaFileContent(schema: GraphQLSchema, options: PrintSchemaOptions) {
-  const schemaToEmit = options.sortedSchema ? lexicographicSortSchema(schema) : schema;
-  return generatedSchemaWarning + printSchema(schemaToEmit);
+function getSchemaFileContent(
+    schema: GraphQLSchema,
+    options: PrintSchemaOptions,
+) {
+    const schemaToEmit = options.sortedSchema
+        ? lexicographicSortSchema(schema)
+        : schema;
+    return generatedSchemaWarning + printSchema(schemaToEmit);
 }
 
 export function emitSchemaDefinitionFileSync(
-  _schemaFilePath: string,
-  schema: GraphQLSchema,
-  options: PrintSchemaOptions = defaultPrintSchemaOptions,
+    _schemaFilePath: string,
+    schema: GraphQLSchema,
+    options: PrintSchemaOptions = defaultPrintSchemaOptions,
 ) {
-  const schemaFileContent = getSchemaFileContent(schema, options);
-  console.log(schemaFileContent);
+    const schemaFileContent = getSchemaFileContent(schema, options);
+    console.log(schemaFileContent);
 }
 
 export async function emitSchemaDefinitionFile(
-  _schemaFilePath: string,
-  schema: GraphQLSchema,
-  options: PrintSchemaOptions = defaultPrintSchemaOptions,
+    _schemaFilePath: string,
+    schema: GraphQLSchema,
+    options: PrintSchemaOptions = defaultPrintSchemaOptions,
 ) {
-  const schemaFileContent = getSchemaFileContent(schema, options);
-  console.log(schemaFileContent);
+    const schemaFileContent = getSchemaFileContent(schema, options);
+    console.log(schemaFileContent);
 }

@@ -1,18 +1,20 @@
-import { GraphQLError } from "graphql";
+import { GraphQLError } from 'graphql';
 
 export class AuthenticationError extends GraphQLError {
-  override readonly extensions!: {
-    code: "UNAUTHENTICATED";
-    [attributeName: string]: unknown; // GraphQLErrorExtensions
-  };
+    override readonly extensions!: {
+        code: 'UNAUTHENTICATED';
+        [attributeName: string]: unknown; // GraphQLErrorExtensions
+    };
 
-  constructor(message = "Access denied! You need to be authenticated to perform this action!") {
-    super(message, {
-      extensions: {
-        code: "UNAUTHENTICATED",
-      },
-    });
+    constructor(
+        message = 'Access denied! You need to be authenticated to perform this action!',
+    ) {
+        super(message, {
+            extensions: {
+                code: 'UNAUTHENTICATED',
+            },
+        });
 
-    Object.setPrototypeOf(this, new.target.prototype);
-  }
+        Object.setPrototypeOf(this, new.target.prototype);
+    }
 }

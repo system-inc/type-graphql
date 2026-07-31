@@ -1,6 +1,17 @@
-import { type GraphQLSchema, lexicographicSortSchema, printSchema } from "graphql";
-import { outputFile, outputFileSync } from "@system-inc/type-graphql/helpers/filesystem";
-import { type PrintSchemaOptions, defaultPrintSchemaOptions } from "@system-inc/type-graphql/utils/printSchemaOptions";
+import {
+    lexicographicSortSchema,
+    printSchema,
+    type GraphQLSchema,
+} from 'graphql';
+
+import {
+    outputFile,
+    outputFileSync,
+} from '@system-inc/type-graphql/helpers/filesystem';
+import {
+    defaultPrintSchemaOptions,
+    type PrintSchemaOptions,
+} from '@system-inc/type-graphql/utils/printSchemaOptions';
 
 const generatedSchemaWarning = /* graphql */ `\
 # -----------------------------------------------
@@ -10,25 +21,30 @@ const generatedSchemaWarning = /* graphql */ `\
 
 `;
 
-function getSchemaFileContent(schema: GraphQLSchema, options: PrintSchemaOptions) {
-  const schemaToEmit = options.sortedSchema ? lexicographicSortSchema(schema) : schema;
-  return generatedSchemaWarning + printSchema(schemaToEmit);
+function getSchemaFileContent(
+    schema: GraphQLSchema,
+    options: PrintSchemaOptions,
+) {
+    const schemaToEmit = options.sortedSchema
+        ? lexicographicSortSchema(schema)
+        : schema;
+    return generatedSchemaWarning + printSchema(schemaToEmit);
 }
 
 export function emitSchemaDefinitionFileSync(
-  schemaFilePath: string,
-  schema: GraphQLSchema,
-  options: PrintSchemaOptions = defaultPrintSchemaOptions,
+    schemaFilePath: string,
+    schema: GraphQLSchema,
+    options: PrintSchemaOptions = defaultPrintSchemaOptions,
 ) {
-  const schemaFileContent = getSchemaFileContent(schema, options);
-  outputFileSync(schemaFilePath, schemaFileContent);
+    const schemaFileContent = getSchemaFileContent(schema, options);
+    outputFileSync(schemaFilePath, schemaFileContent);
 }
 
 export async function emitSchemaDefinitionFile(
-  schemaFilePath: string,
-  schema: GraphQLSchema,
-  options: PrintSchemaOptions = defaultPrintSchemaOptions,
+    schemaFilePath: string,
+    schema: GraphQLSchema,
+    options: PrintSchemaOptions = defaultPrintSchemaOptions,
 ) {
-  const schemaFileContent = getSchemaFileContent(schema, options);
-  await outputFile(schemaFilePath, schemaFileContent);
+    const schemaFileContent = getSchemaFileContent(schema, options);
+    await outputFile(schemaFilePath, schemaFileContent);
 }
