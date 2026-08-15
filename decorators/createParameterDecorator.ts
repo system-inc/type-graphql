@@ -6,7 +6,7 @@ import {
 } from '@system-inc/type-graphql/typings';
 import { type ClassType } from '@system-inc/type-graphql/typings/utils/ClassType';
 
-import { getParamInfo } from '../helpers/params';
+import { getParameterBinding } from '../helpers/params';
 import { type CustomParamOptions } from '../metadata/definitions';
 import { type ArgOptions } from './Arg';
 import { type ReturnTypeFunc } from './types';
@@ -39,7 +39,7 @@ export function createParameterDecorator<TContextType extends object = object>(
                 name: paramOptions.arg.name,
                 description: paramOptions.arg.options?.description,
                 deprecationReason: paramOptions.arg.options?.deprecationReason,
-                ...getParamInfo({
+                ...getParameterBinding({
                     prototype,
                     propertyKey,
                     parameterIndex,

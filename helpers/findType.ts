@@ -14,7 +14,7 @@ import { bannedTypes } from './returnTypes';
 export type MetadataKey =
     'design:type' | 'design:returntype' | 'design:paramtypes';
 
-export interface TypeInfo {
+export interface ResolvedType {
     getType: TypeValueThunk;
     typeOptions: TypeOptions;
 }
@@ -47,7 +47,7 @@ export function findType({
     argName,
     returnTypeFunc,
     typeOptions = {},
-}: GetTypeParams): TypeInfo {
+}: GetTypeParams): ResolvedType {
     const options: TypeOptions = { ...typeOptions };
     let metadataDesignType: Constructor<object> | undefined;
     ensureReflectMetadataExists();

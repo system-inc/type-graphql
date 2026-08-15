@@ -9,7 +9,7 @@ import { type ClassType } from '@system-inc/type-graphql/typings/utils/ClassType
 
 import { findType } from './findType';
 
-export interface ParamInfo {
+export interface ParameterBinding {
     prototype: object;
     propertyKey: string | symbol;
     parameterIndex: number;
@@ -17,14 +17,14 @@ export interface ParamInfo {
     returnTypeFunc?: ReturnTypeFunc;
     options?: TypeOptions & ValidateOptions;
 }
-export function getParamInfo({
+export function getParameterBinding({
     prototype,
     propertyKey,
     parameterIndex,
     argName,
     returnTypeFunc,
     options = {},
-}: ParamInfo): CommonArgMetadata {
+}: ParameterBinding): CommonArgMetadata {
     if (typeof propertyKey === 'symbol') {
         throw new SymbolKeysNotSupportedError();
     }

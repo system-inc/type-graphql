@@ -1,5 +1,5 @@
 import { getTypeDecoratorParams } from '@system-inc/type-graphql/helpers/decorators';
-import { getParamInfo } from '@system-inc/type-graphql/helpers/params';
+import { getParameterBinding } from '@system-inc/type-graphql/helpers/params';
 import { getMetadataStorage } from '@system-inc/type-graphql/metadata/getMetadataStorage';
 import { type ParameterDecorator } from '@system-inc/type-graphql/typings';
 
@@ -22,7 +22,7 @@ export function Args(
     return (prototype, propertyKey, parameterIndex) => {
         getMetadataStorage().collectHandlerParamMetadata({
             kind: 'args',
-            ...getParamInfo({
+            ...getParameterBinding({
                 prototype,
                 propertyKey,
                 parameterIndex,
